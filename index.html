@@ -1687,7 +1687,7 @@ function form(t,target=el('box'),mini=false){
   else if(t==='overtime') s=moneyField('hourly','통상시급','10,320원')+field('hours','연장근로시간',10)+field('night','야간근로시간',0)+percentField('rate','연장 가산율(%)',50)+percentField('nightRate','야간 가산율(%)',50);
   else if(t==='leave') s=moneyField('hourly','통상시급','10,320원')+field('days','미사용 연차일수',10)+field('hours','1일 소정근로시간',8);
   else if(t==='severance') s=moneyField('daily','1일 평균임금','100,000원')+field('days','계속근로일수',365)+field('daysPerYear','연간 퇴직금 산정일수',30);
-  else if(t==='minimum') s=moneyField('hourly','내 시급','10,320원')+moneyField('standard','적용 최저시급','10,320원');
+  else if(t==='minimum') s=moneyField('hourly','내 시급','10,320원')+moneyField('standard','적용 최저시급',({2026:'10,320원',2027:'10,700원'}[new Date().getFullYear()]||''))+(new Date().getFullYear() in {2026:1,2027:1}?'':'<div class="sub">해당 연도의 공식 최저임금을 확인해 직접 입력해주세요.</div>');
   else if(t==='worktime') s=field('start','출근','09:00','time')+field('end','퇴근','18:00','time')+field('break','휴게시간(분)',60);
 
   else if(t==='ltv') s=moneyField('price','주택가격','5억원')+percentField('rate','적용 LTV(%)',70);
